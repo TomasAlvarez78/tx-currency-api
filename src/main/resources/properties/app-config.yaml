@@ -1,6 +1,6 @@
 app:
   name: "tx-currency-api"
-  version: "1.0.0-SNAPSHOT"
+  version: "1.0.0"
 http:
   port: "8081"
 fx:
