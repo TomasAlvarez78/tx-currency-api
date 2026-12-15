@@ -3,3 +3,5 @@ app:
   version: "1.0.0-SNAPSHOT"
 http:
   port: "8081"
+fx:
+  usdRate: "1600"

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+        http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+
+  <!-- GET /api/convert?amount=<ARS> → equivalente en USD con fx.usdRate (pesos por dólar) -->
+  <flow name="get-convert-flow" doc:name="GET convert flow">
+    <http:listener config-ref="httpListenerConfig" path="/api/convert" allowedMethods="GET" doc:name="Listener GET /api/convert">
+      <http:response statusCode="200"/>
+      <http:error-response statusCode="#[vars.httpStatus default 500]">
+        <http:body>#[payload]</http:body>
+      </http:error-response>
+    </http:listener>
+    <logger level="INFO" category="com.example.demo.tx-currency-api.convert" doc:name="Log request received"
+            message="#['GET /api/convert received, correlationId=' ++ correlationId]"/>
+    <choice doc:name="Is amount valid?">
+      <when expression="#[((attributes.queryParams.amount default &quot;&quot;) matches /\d+(\.\d+)?/) and ((attributes.queryParams.amount as Number) &gt; 0)]">
+        <ee:transform doc:name="Build conversion response">
+          <ee:message>
+            <ee:set-payload resource="dwl/convert/conversion-response.dwl"/>
+          </ee:message>
+        </ee:transform>
+      </when>
+      <otherwise>
+        <raise-error type="APP:INVALID_AMOUNT" description="Invalid amount" doc:name="Raise APP:INVALID_AMOUNT"/>
+      </otherwise>
+    </choice>
+    <logger level="INFO" category="com.example.demo.tx-currency-api.convert" doc:name="Log request completed"
+            message="#['GET /api/convert completed, correlationId=' ++ correlationId]"/>
+    <error-handler>
+      <on-error-propagate type="APP:INVALID_AMOUNT" logException="false" doc:name="On Error Propagate INVALID_AMOUNT">
+        <logger level="WARN" category="com.example.demo.tx-currency-api.convert" doc:name="Log request rejected"
+                message="#['GET /api/convert rejected: INVALID_AMOUNT, correlationId=' ++ correlationId]"/>
+        <ee:transform doc:name="Build invalid amount response">
+          <ee:message>
+            <ee:set-payload resource="dwl/convert/invalid-amount-response.dwl"/>
+          </ee:message>
+          <ee:variables>
+            <ee:set-variable variableName="httpStatus">400</ee:set-variable>
+          </ee:variables>
+        </ee:transform>
+      </on-error-propagate>
+    </error-handler>
+  </flow>
+</mule>
