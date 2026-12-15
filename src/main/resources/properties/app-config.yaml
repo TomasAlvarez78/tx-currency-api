@@ -1,5 +1,7 @@
 app:
-  name: "mule-demo-gobernanza"
-  version: "1.0.0-SNAPSHOT"
+  name: "tx-currency-api"
+  version: "1.0.0"
 http:
   port: "8081"
+fx:
+  usdRate: "1600"
