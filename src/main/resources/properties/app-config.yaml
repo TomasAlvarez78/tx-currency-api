@@ -1,0 +1,5 @@
+app:
+  name: "mule-demo-gobernanza"
+  version: "1.0.0-SNAPSHOT"
+http:
+  port: "8081"
