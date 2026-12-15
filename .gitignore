@@ -1,3 +1,6 @@
 target/
 .mule/
 .DS_Store
+# mulesoft-agents (local)
+.mule-agents/runs/
+.mule-agents/governance/

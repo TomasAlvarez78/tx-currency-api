@@ -1,0 +1,42 @@
+{
+  "$comment": "Perfil por integración. Copiar a .mule-agents/project-profile.json en el repo de la integración. Campo omitido = default de este ejemplo.",
+  "changeIdPrefix": "",
+  "git": {
+    "baseBranch": "develop",
+    "branchPattern": "^[A-Za-z][A-Za-z0-9]*-[0-9]+/[a-z0-9][a-z0-9-]*$",
+    "protectedBranches": ["master", "main", "release", "develop"],
+    "branchTagFormat": "v{version}-rc.{n}",
+    "branchPolicy": "warn",
+    "squashThreshold": 5,
+    "tagFormat": "v{version}"
+  },
+  "version": {
+    "appConfigPath": "src/main/resources/properties/app-config.yaml",
+    "appConfigVersionKey": "",
+    "snapshotPolicy": "pre-release-only"
+  },
+  "dependencies": {
+    "baselinePath": "",
+    "cvssBlockingThreshold": 7.0,
+    "vulnSource": "osv",
+    "checkLatest": true,
+    "repositories": [
+      "https://repo1.maven.org/maven2",
+      "https://repository.mulesoft.org/nexus/content/repositories/public"
+    ]
+  },
+  "build": {
+    "command": "mvn -o package -DskipTests",
+    "testCommand": "mvn -o test",
+    "iterationBudget": 3,
+    "maxMinutes": 15
+  },
+  "munit": {
+    "required": false, "$comment": "default true (también si se omite): la fase 4 exige la evidencia de mulesoft-munit-creator. Sólo false explícito la desactiva",
+    "coverage": { "application": 80, "changedFlows": 90, "failBuild": true },
+    "scenarioCoverage": "required"
+  },
+  "quality": {
+    "rulesPath": "", "$comment": "vacío = <repo>/.mule-agents/quality-rules.json o las reglas base de la skill mule-static-checks"
+  }
+}
