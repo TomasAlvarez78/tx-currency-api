@@ -4,7 +4,7 @@ No hay tareas de MUnit por decisión de la persona (`munit.required: false`).
 
 ## 1. Configuración
 
-- [x] 1.1 Agregar `fx.usdRate: "1600"` en `src/main/resources/properties/app-config.yaml`, sin modificar las demás claves. Verificar con `git diff` que sólo se agrega el bloque `fx`.
+- [x] 1.1 Agregar `fx.usdRate: "1600"` en `src/main/resources/properties/app-config.yaml`, sin modificar las demás claves. Verificar con `git diff` que sólo se agrega el bloque `fx`. Nota de cierre: después se corrigió también `app.name` en el mismo archivo; ver 4.7.
 
 ## 2. Endpoint de conversión
 

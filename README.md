@@ -3,7 +3,7 @@
 > Versión **1.0.0** · Última actualización: 2026-12-15 · Generado por `mulesoft-functional-doc` (revisar marcas de confianza)
 > Leyenda: ✅ Verificado · 🔎 Inferido · ❓ Por confirmar
 
-> Cómo leer las marcas: ✅ significa que hay un requisito aprobado en el change `tkt-124-change` (`openspec/changes/tkt-124-change/specs/currency-conversion/spec.md`) y una evidencia vigente del run (`.mule-agents/runs/tkt-124-change/`). Las specs todavía no se archivaron en `openspec/specs/`; eso ocurre después del gate 10.
+> Cómo leer las marcas: ✅ significa que hay un requisito aprobado en la spec `openspec/specs/currency-conversion/spec.md` (change `tkt-124-change`, archivado en `openspec/changes/archive/2026-12-15-tkt-124-change/`) y una evidencia vigente del run (`.mule-agents/runs/tkt-124-change/`).
 
 ## Propósito ✅
 Convierte un monto en pesos argentinos (ARS) a su equivalente en dólares (USD), usando un tipo de cambio fijo configurado en la aplicación (1600 pesos por dólar). No consulta cotizaciones en línea. Además expone `GET /api/health`, que responde si la aplicación está en funcionamiento.
@@ -32,7 +32,7 @@ Convierte un monto en pesos argentinos (ARS) a su equivalente en dólares (USD),
 
 - Falta el parámetro, está vacío, no es numérico (`abc`), es cero (`0`) o es negativo (`-100`): responde 400. ✅
 - Separador de miles o coma decimal (`1.500,50`) y notación científica (`1e3`): responde 400. ✅
-- `+100` y `.5` también responden 400. 🔎 (prototipo, `openspec/changes/tkt-124-change/diagnosis.md`)
+- `+100` y `.5` también responden 400. 🔎 (prototipo, `openspec/changes/archive/2026-12-15-tkt-124-change/diagnosis.md`)
 - Si el parámetro se repite, se usa el primer valor. 🔎 (prototipo, `diagnosis.md`)
 
 **Respuesta 200 (conversión correcta)** ✅
@@ -104,7 +104,7 @@ Content-Type: application/json; charset=UTF-8
 ```
 
 - `app` muestra el nombre del artefacto desplegado y no el valor de `app.name`: en el runtime, la property de sistema tiene precedencia sobre el archivo `app-config.yaml`. ✅ (`scenarios-gate8/12-health.txt`; `src/main/mule/health.xml:11`). Esto ya ocurría antes de TKT-124. Con la versión 1.0.0, el valor esperado es `tx-currency-api-1.0.0-mule-application`.
-- El ejemplo de arriba es de la corrida del gate 8, anterior al bump de versión: por eso `version` dice `1.0.0-SNAPSHOT`. El jar 1.0.0 generado contiene `app.version` `1.0.0`. La comprobación en runtime queda para el gate 10. 🔎
+- El ejemplo de arriba es de la corrida del gate 8, anterior al bump de versión: por eso `version` dice `1.0.0-SNAPSHOT`. Con el jar 1.0.0 en Mule 4.9.22, `/api/health` devolvió `version` `1.0.0` (comprobado el 2026-12-15, gate 10). ✅
 
 ## Flujos principales
 
@@ -145,7 +145,7 @@ Los montos inválidos son un caso de negocio y no un error técnico. Por eso no 
 | `fx.usdRate` | Tipo de cambio: pesos por dólar. Valor entregado: `"1600"`. Se puede cambiar en `app-config.yaml` o con una property de sistema al arrancar (`-M-Dfx.usdRate=2000`); cambiarla requiere reiniciar. ✅ (escenario 13) | No |
 | `http.port` | Puerto HTTP en el que escucha la aplicación. Valor entregado: `"8081"`. 🔎 (`src/main/mule/global.xml:11-13`) | No |
 | `app.name` | Nombre de la aplicación. Valor entregado: `"tx-currency-api"`. En el runtime, `/api/health` muestra el nombre del artefacto, no este valor. ✅ | No |
-| `app.version` | Versión informada. Valor entregado: `"1.0.0"`. La corrida del gate 8 devolvió `1.0.0-SNAPSHOT` porque se hizo antes del bump; el jar 1.0.0 contiene `app.version` `1.0.0`. La comprobación en runtime queda para el gate 10. 🔎 | No |
+| `app.version` | Versión informada. Valor entregado: `"1.0.0"`. La corrida del gate 8 devolvió `1.0.0-SNAPSHOT` porque se hizo antes del bump; con el jar 1.0.0 devolvió `1.0.0` (gate 10). ✅ | No |
 
 El archivo de configuración es `src/main/resources/properties/app-config.yaml`. Es el mismo para todos los entornos. 🔎 (`src/main/mule/global.xml:9`)
 
@@ -252,11 +252,10 @@ Resultados esperados, según `scenarios-gate8/`:
 | 1.0.0 | `tkt-124-change` (TKT-124) | Agrega `GET /api/convert` con `fx.usdRate` (1600), validación de `amount` y log propio en `tx-currency-api.log`. Corrige `app.name` a `tx-currency-api` y el título de este README. |
 
 ## Preguntas abiertas
-- ❓ Comprobar en el runtime que `/api/health` devuelve `version` `1.0.0` con el jar 1.0.0. El jar ya tiene `app.version` `1.0.0`; la comprobación queda para el gate 10.
 - ❓ Las imágenes de la sección de gobernanza no existen en el repositorio: `docs/` está vacía. Hay que agregarlas o quitar las referencias.
 - ❓ ¿La sección "Ticket de práctica" (DEMO-1) se conserva en este README o se quita? Es material del demo de gobernanza y no corresponde a un ticket de esta integración.
 - ❓ ¿Se abre un change para validar `fx.usdRate` (negativo, cero o texto)? Hoy queda como limitación aceptada.
-- ❓ Versión del runtime de UAT y de producción [confirmar].
+- ❓ Versión del runtime si se despliega fuera de la máquina local, donde se usa Mule 4.9.22 [confirmar].
 
 ## Cómo trabajamos (en 5 imágenes)
 

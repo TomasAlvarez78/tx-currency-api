@@ -69,7 +69,7 @@ Logger INFO al inicio y al fin, y WARN en el rechazo, con `correlationId` y una 
 | `org.mule.runtime.core.internal.processor.LoggerMessageProcessor` | INFO | Plantilla y runtime; cubre loggers sin `category` |
 | `AsyncRoot` | WARN, hacia el `RollingFile` | Igual que hoy en el runtime 4.9.22 |
 
-La plantilla usa INFO como nivel general. Se deja WARN para no sumar ruido de arranque y porque es lo que recomienda la skill `mule-logging-observability` para producción. Todos los loggers son asíncronos: no bloquean el flujo, pero ante un corte abrupto pueden perderse las últimas líneas. El destino de despliegue está sin confirmar (pregunta abierta, ya planteada a la persona): sin appender de consola, en CloudHub o contenedores los logs podrían no recolectarse.
+La plantilla usa INFO como nivel general. Se deja WARN para no sumar ruido de arranque y porque es lo que recomienda la skill `mule-logging-observability` para producción. Todos los loggers son asíncronos: no bloquean el flujo, pero ante un corte abrupto pueden perderse las últimas líneas. El destino de despliegue es un servidor propio, la máquina de la persona, que aceptó los logs en archivo en el gate 8. En CloudHub o contenedores habría que sumar un appender que esa plataforma recolecte, como el de consola.
 
 **Efecto de tener un `log4j2.xml` propio.**
 
@@ -86,7 +86,7 @@ Se descartaron editar el `log4j2.xml` del runtime, porque no viaja con la aplica
 
 - [Tipo de cambio inválido sin control] → aceptado en el gate 3 (P1).
 - [Cambia el archivo de log de la aplicación] → avisar a quien opere el servidor antes de desplegar.
-- [Destino de despliegue sin confirmar] → si es CloudHub o contenedores, revisar los appenders antes de desplegar (decisión 6).
+- [Logs sólo en archivo] → aceptado para el servidor propio. Si el destino cambia a CloudHub o contenedores, revisar los appenders antes de desplegar (decisión 6).
 - [Sin tests automáticos] → verificación manual de los 16 escenarios, con la salida guardada como evidencia.
 
 ## Migration Plan

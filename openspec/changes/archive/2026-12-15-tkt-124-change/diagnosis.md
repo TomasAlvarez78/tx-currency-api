@@ -102,8 +102,8 @@ Los loggers del diseño no formaron parte del prototipo. Por eso no se detectó 
 | Sin regresión automática | Ejecutar los 16 escenarios en la fase 6 y guardar la salida |
 | Runtime local 4.9.22 y `app.runtime` 4.9.0 (`pom.xml:13`) | Repetir una prueba corta en UAT; la versión de UAT es `[confirmar]` |
 
-## Preguntas abiertas
+## Preguntas resueltas
 
 P1 a P8 se resolvieron en el gate 3 con los defaults propuestos; ver `proposal.md`.
 
-- **Nueva.** ¿Dónde se despliega la aplicación y alguien recolecta hoy `mule-app-<artefacto>.log`? Ya se le preguntó a la persona; sin respuesta todavía. Si es CloudHub o contenedores, hay que revisar los appenders.
+- **Destino de despliegue.** Es un servidor propio, la máquina de la persona, y los logs en archivo se aceptaron en el gate 8 (`.mule-agents/governance/TKT-124.json`). Si pasa a CloudHub o contenedores, habría que sumar un appender de consola o el que esa plataforma recolecte.
