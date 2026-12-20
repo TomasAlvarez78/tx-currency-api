@@ -21,15 +21,17 @@
     "vulnSource": "osv",
     "checkLatest": true,
     "repositories": [
-      "https://repo1.maven.org/maven2",
-      "https://repository.mulesoft.org/nexus/content/repositories/public"
+      "https://repository.mulesoft.org/releases",
+      "https://repository.mulesoft.org/nexus/content/repositories/public",
+      "https://repo1.maven.org/maven2"
     ]
   },
   "build": {
     "command": "mvn -o package -DskipTests",
-    "testCommand": "mvn -o test",
+    "testCommand": "mvn -o clean test",
     "iterationBudget": 3,
-    "maxMinutes": 15
+    "maxMinutes": 15,
+    "maxTotalMinutes": 45
   },
   "munit": {
     "required": false, "$comment": "default true (también si se omite): la fase 4 exige la evidencia de mulesoft-munit-creator. Sólo false explícito la desactiva",
